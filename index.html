@@ -580,6 +580,8 @@ footer a{color:#dbe2ec;text-decoration:none}footer p{margin:0 0 6px}
 <script>
 // Where appointment requests are emailed.
 var BOOKING_EMAIL = 'office@ketelectric.com';
+// Web3Forms access key (public by design) for the booking form.
+var FORM_KEY = '0d4a3f67-5f78-4150-ade5-613676d219c4';
 
 // Mobile menu
 var burger = document.getElementById('burger'), menu = document.getElementById('menu');
@@ -629,12 +631,13 @@ form.addEventListener('submit', function (e) {
   if (F._honey.value) return;
   var day = new Date(F.preferred_date.value + 'T12:00:00');
   var payload = {
-    _subject: 'Appointment request — ' + F.job_type.value + ' — ' + F.name.value.trim(),
-    _template: 'table',
-    _captcha: 'false',
+    access_key: FORM_KEY,
+    subject: 'Appointment request — ' + F.job_type.value + ' — ' + F.name.value.trim(),
+    from_name: 'KET Electric Website',
+    replyto: F.email.value.trim(),
     Name: F.name.value.trim(),
     Phone: F.phone.value.trim(),
-    email: F.email.value.trim(),
+    Email: F.email.value.trim(),
     'Client type': F.client_type.value,
     'Job address': F.job_address.value.trim(),
     'Service needed': F.job_type.value,
@@ -642,23 +645,24 @@ form.addEventListener('submit', function (e) {
     'Preferred time': F.preferred_time.value,
     Details: F.details.value.trim() || '(none given)'
   };
+  var SKIP = { access_key: 1, subject: 1, from_name: 1, replyto: 1 };
   btn.disabled = true; btn.textContent = 'Sending…';
-  fetch('https://formsubmit.co/ajax/' + BOOKING_EMAIL, {
+  fetch('https://api.web3forms.com/submit', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify(payload)
   }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
     .then(function (res) {
-      if (!res.ok || String(res.j.success) !== 'true') throw new Error(String(res.j.message || 'not sent'));
+      if (!res.ok || res.j.success !== true) throw new Error(String(res.j.message || 'not sent'));
       form.reset();
       document.getElementById('formBody').style.display = 'none';
       document.getElementById('done').style.display = 'block';
     })
     .catch(function () {
       var lines = [];
-      for (var k in payload) if (k.charAt(0) !== '_') lines.push((k === 'email' ? 'Email' : k) + ': ' + payload[k]);
+      for (var k in payload) if (!SKIP[k]) lines.push(k + ': ' + payload[k]);
       var link = document.getElementById('mailFallback');
-      link.href = 'mailto:' + BOOKING_EMAIL + '?subject=' + encodeURIComponent(payload._subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+      link.href = 'mailto:' + BOOKING_EMAIL + '?subject=' + encodeURIComponent(payload.subject) + '&body=' + encodeURIComponent(lines.join('\n'));
       link.style.display = 'flex';
       fail('We couldn\'t send your request automatically. Tap the button below to send it by email, or call (718) 884-0314.');
     });
