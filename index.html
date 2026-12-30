@@ -546,6 +546,7 @@ form .btn{width:100%;font-size:16px;margin-top:4px}
         <button class="btn btn-gold" type="submit" id="fSubmit">Request Appointment</button>
         <p class="fine">This is a request, not a confirmed booking. We'll contact you to confirm the time.</p>
         <div id="formMsg" role="alert"></div>
+        <a id="mailFallback" class="btn btn-dark" href="#" style="display:none;width:100%;margin-top:12px">Send this request by email instead</a>
       </div>
       <div id="done" role="status">
         <h3>Request received.</h3>
@@ -621,6 +622,7 @@ function fail(text) { msg.className = 'err'; msg.textContent = text; btn.disable
 form.addEventListener('submit', function (e) {
   e.preventDefault();
   msg.className = ''; msg.textContent = '';
+  document.getElementById('mailFallback').style.display = 'none';
   var missing = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (el) { return !el.value.trim(); });
   if (missing.length) { missing[0].focus(); return fail('Please fill in the required fields marked *.'); }
   if (!/^\S+@\S+\.\S+$/.test(F.email.value.trim())) { F.email.focus(); return fail('Please enter a valid email address.'); }
@@ -647,16 +649,18 @@ form.addEventListener('submit', function (e) {
     body: JSON.stringify(payload)
   }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
     .then(function (res) {
-      if (/activat/i.test(String(res.j.message || ''))) {
-        return fail('Online booking is being switched on right now. Please call (718) 884-0314 or email ' + BOOKING_EMAIL + ' to book today.');
-      }
-      if (!res.ok || String(res.j.success) !== 'true') throw new Error('not sent');
+      if (!res.ok || String(res.j.success) !== 'true') throw new Error(String(res.j.message || 'not sent'));
       form.reset();
       document.getElementById('formBody').style.display = 'none';
       document.getElementById('done').style.display = 'block';
     })
     .catch(function () {
-      fail('We couldn\'t send your request just now. Please call (718) 884-0314 or email ' + BOOKING_EMAIL + '.');
+      var lines = [];
+      for (var k in payload) if (k.charAt(0) !== '_') lines.push((k === 'email' ? 'Email' : k) + ': ' + payload[k]);
+      var link = document.getElementById('mailFallback');
+      link.href = 'mailto:' + BOOKING_EMAIL + '?subject=' + encodeURIComponent(payload._subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+      link.style.display = 'flex';
+      fail('We couldn\'t send your request automatically. Tap the button below to send it by email, or call (718) 884-0314.');
     });
 });
 </script>
