@@ -280,6 +280,73 @@ h2{font-size:clamp(28px,4.4vw,42px);font-weight:800}
   </div>
 </section>
 
+<!-- VIOLATIONS -->
+<style>
+.viol{background:linear-gradient(160deg,#0a1830 0%,#12284a 100%);color:#fff}
+.viol .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.viol .lead{color:#c9d3e0;max-width:560px}
+.viol ul{list-style:none;padding:0;margin:22px 0 0}
+.viol li{position:relative;padding:7px 0 7px 28px;font-size:15.5px;color:#e6ebf2}
+.viol li::before{content:"";position:absolute;left:2px;top:15px;width:12px;height:7px;border-left:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(-45deg)}
+.viol .inhouse{margin:22px 0 0;border:1px solid rgba(233,162,59,.45);background:rgba(233,162,59,.09);border-radius:12px;padding:14px 16px;font-size:15px;color:#f1e3c8;max-width:560px}
+.viol .inhouse b{color:var(--gold)}
+.viol .btn{margin-top:24px}
+.viol .art{background:#fff;border-radius:18px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.viol .art svg{display:block;width:100%;height:auto}
+@media(max-width:860px){.viol .wrap{grid-template-columns:1fr;gap:30px}.viol .btn{width:100%}}
+</style>
+<section class="viol" id="violations">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">ECB &amp; DOB violations</p>
+      <h2>Open electrical violation? We clear it.</h2>
+      <p class="lead">An open violation can hold up a sale, a refinance, a permit, or a sign-off. We fix the electrical condition and handle the paperwork, from the first review to the certificate of correction.</p>
+      <ul>
+        <li>Review of the violation and what it takes to cure it</li>
+        <li>Electrical corrections made to code</li>
+        <li>Permits and inspections where required</li>
+        <li>Certificate of correction prepared and filed</li>
+        <li>Buildings, job sites, and single properties</li>
+      </ul>
+      <p class="inhouse"><b>In-house DOB Class 1 Filing Representative.</b> Our office has a DOB-registered filing representative who handles violation filings and follow-up, so your case isn't passed to an outside expediter.</p>
+      <a class="btn btn-gold" href="#book" data-job="ECB / DOB Violation">Send us your violation</a>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 440 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a violation notice marked resolved">
+        <rect x="0" y="0" width="440" height="400" rx="14" fill="#f5f7fa"/>
+        <!-- back sheet -->
+        <rect x="118" y="44" width="230" height="300" rx="10" fill="#dfe5ee" transform="rotate(5 233 194)"/>
+        <!-- notice -->
+        <rect x="92" y="40" width="236" height="310" rx="10" fill="#fff" stroke="#cfd6e0" stroke-width="2"/>
+        <rect x="92" y="40" width="236" height="54" rx="10" fill="#0b1b33"/>
+        <rect x="92" y="80" width="236" height="14" fill="#0b1b33"/>
+        <text x="112" y="74" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="800" fill="#fff" letter-spacing="1.5">NOTICE OF VIOLATION</text>
+        <rect x="112" y="114" width="90" height="9" rx="4.5" fill="#c3ccd9"/>
+        <rect x="112" y="134" width="196" height="9" rx="4.5" fill="#e3e7ee"/>
+        <rect x="112" y="152" width="170" height="9" rx="4.5" fill="#e3e7ee"/>
+        <rect x="112" y="170" width="186" height="9" rx="4.5" fill="#e3e7ee"/>
+        <!-- checklist -->
+        <g font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600" fill="#0f1c2e">
+          <rect x="112" y="204" width="18" height="18" rx="4" fill="#e9a23b"/><path d="M116 213l4 4 7-8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="140" y="218">Condition corrected</text>
+          <rect x="112" y="234" width="18" height="18" rx="4" fill="#e9a23b"/><path d="M116 243l4 4 7-8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="140" y="248">Inspection passed</text>
+          <rect x="112" y="264" width="18" height="18" rx="4" fill="#e9a23b"/><path d="M116 273l4 4 7-8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="140" y="278">Correction filed</text>
+        </g>
+        <!-- stamp -->
+        <g transform="rotate(-14 282 300)">
+          <rect x="212" y="276" width="150" height="50" rx="8" fill="#fff" fill-opacity=".9" stroke="#1f8a4c" stroke-width="4"/>
+          <text x="287" y="310" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="800" fill="#1f8a4c" letter-spacing="2">RESOLVED</text>
+        </g>
+        <!-- bolt badge -->
+        <circle cx="352" cy="76" r="34" fill="#0b1b33"/>
+        <path d="M358 50l-22 30h14l-6 22 22-30h-14z" fill="#e9a23b"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
 <!-- PROJECTS -->
 <style>
 #projects{background:var(--bg)}
@@ -528,6 +595,7 @@ form .btn{width:100%;font-size:16px;margin-top:4px}
             <option>Commercial Buildout</option>
             <option>New Construction</option>
             <option>Repair / Service Call</option>
+            <option>ECB / DOB Violation</option>
             <option>Generator Installation</option>
             <option>Contractor — Request Qualifications</option>
             <option>Other</option>
