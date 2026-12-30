@@ -647,6 +647,9 @@ form.addEventListener('submit', function (e) {
     body: JSON.stringify(payload)
   }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
     .then(function (res) {
+      if (/activat/i.test(String(res.j.message || ''))) {
+        return fail('Online booking is being switched on right now. Please call (718) 884-0314 or email ' + BOOKING_EMAIL + ' to book today.');
+      }
       if (!res.ok || String(res.j.success) !== 'true') throw new Error('not sent');
       form.reset();
       document.getElementById('formBody').style.display = 'none';
